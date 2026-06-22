@@ -1,0 +1,657 @@
+{
+  "info": {
+    "_postman_id": "efe83632-6e82-4822-a696-99edbab214ed",
+    "name": "Fake Store API Testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "55954179",
+    "_collection_link": "https://go.postman.co/collection/55954179-efe83632-6e82-4822-a696-99edbab214ed?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {\r",
+                  "   pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "pm.test(\"Response has token\", function () {\r",
+                  "   var jsonData = pm.response.json();\r",
+                  "   pm.expect(jsonData).to.have.property('token');\r",
+                  "});\r",
+                  "// Yahan token ko environment variable mein save kar rahe hain\r",
+                  "var jsonData = pm.response.json();\r",
+                  "pm.environment.set(\"token\", jsonData.token);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"mor_2314\",\r\n    \"password\": \"83r5^_\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://fakestoreapi.com/auth/login",
+              "protocol": "https",
+              "host": [
+                "fakestoreapi",
+                "com"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Get All Products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Response is an array\", function(){\r",
+                  "    pm.expect(pm.response.json()).to.be.an('array');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://fakestoreapi.com/products",
+              "protocol": "https",
+              "host": [
+                "fakestoreapi",
+                "com"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Single Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "   pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Response has correct id\", function () {\r",
+                  "   var jsonData = pm.response.json();\r",
+                  "   pm.expect(jsonData.id).to.eql(1);\r",
+                  "});\r",
+                  "pm.test(\"Response has required fields\", function () {\r",
+                  "   var jsonData = pm.response.json();\r",
+                  "   pm.expect(jsonData).to.have.property('title');\r",
+                  "   pm.expect(jsonData).to.have.property('price');\r",
+                  "   pm.expect(jsonData).to.have.property('category');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://fakestoreapi.com/products/1",
+              "protocol": "https",
+              "host": [
+                "fakestoreapi",
+                "com"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Products by Category",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "   pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"All products belong to electronics category\", function () {\r",
+                  "   var jsonData = pm.response.json();\r",
+                  "   jsonData.forEach(function(product) {\r",
+                  "       pm.expect(product.category).to.eql(\"electronics\");\r",
+                  "   });\r",
+                  "});\r",
+                  "pm.test(\"Response time is less than 3000ms\", function () {\r",
+                  "   pm.expect(pm.response.responseTime).to.be.below(3000);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://fakestoreapi.com/products/category/electronics",
+              "protocol": "https",
+              "host": [
+                "fakestoreapi",
+                "com"
+              ],
+              "path": [
+                "products",
+                "category",
+                "electronics"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {\r",
+                  "   pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "pm.test(\"Product created with correct title\", function () {\r",
+                  "   var jsonData = pm.response.json();\r",
+                  "   pm.expect(jsonData.title).to.eql(\"Test Product\");\r",
+                  "});\r",
+                  "pm.test(\"Response has an id\", function () {\r",
+                  "   var jsonData = pm.response.json();\r",
+                  "   pm.expect(jsonData).to.have.property('id');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n   \"title\": \"Test Product\",\r\n   \"price\": 99.99,\r\n   \"description\": \"This is a test product added via API\",\r\n   \"category\": \"electronics\",\r\n   \"image\": \"https://example.com/image.jpg\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://fakestoreapi.com/products",
+              "protocol": "https",
+              "host": [
+                "fakestoreapi",
+                "com"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "   pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Product created with correct title\", function () {\r",
+                  "   var jsonData = pm.response.json();\r",
+                  "   pm.expect(jsonData.title).to.eql(\"Updated Test Product\");\r",
+                  "});\r",
+                  "pm.test(\"Response price is updated\", function () {\r",
+                  "   var jsonData = pm.response.json();\r",
+                  "   pm.expect(jsonData.price).to.eql(149.99);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n   \"title\": \"Updated Test Product\",\r\n   \"price\": 149.99,\r\n   \"description\": \"This product is updated via PUT request\",\r\n   \"category\": \"electronics\",\r\n   \"image\": \"https://example.com/image.jpg\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://fakestoreapi.com/products/1",
+              "protocol": "https",
+              "host": [
+                "fakestoreapi",
+                "com"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "   pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Deleted product id matches\", function () {\r",
+                  "   var jsonData = pm.response.json();\r",
+                  "   pm.expect(jsonData.id).to.eql(1);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "https://fakestoreapi.com/products/1",
+              "protocol": "https",
+              "host": [
+                "fakestoreapi",
+                "com"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Cart",
+      "item": [
+        {
+          "name": "Get Cart",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "   pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Response has userId\", function () {",
+                  "   var jsonData = pm.response.json();",
+                  "   pm.expect(jsonData).to.have.property('userId');",
+                  "});",
+                  "pm.test(\"Response has products array\", function () {",
+                  "   var jsonData = pm.response.json();",
+                  "   pm.expect(jsonData.products).to.be.an('array');",
+                  "});",
+                  "",
+                  "// Visualization: Bar chart of productId vs quantity",
+                  "var jsonData = pm.response.json();",
+                  "var products = jsonData.products || [];",
+                  "",
+                  "var labels = products.map(function(p) { return 'Product ' + p.productId; });",
+                  "var quantities = products.map(function(p) { return p.quantity; });",
+                  "",
+                  "var template = `",
+                  "<!DOCTYPE html>",
+                  "<html>",
+                  "<head>",
+                  "  <script src=\"https://cdn.jsdelivr.net/npm/chart.js\"></script>",
+                  "  <style>",
+                  "    body { font-family: Arial, sans-serif; background: #f9f9f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }",
+                  "    .chart-container { background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 24px; width: 560px; }",
+                  "    h2 { text-align: center; color: #333; margin-bottom: 16px; }",
+                  "  </style>",
+                  "</head>",
+                  "<body>",
+                  "  <div class=\"chart-container\">",
+                  "    <h2>Cart Products: Quantity by Product ID</h2>",
+                  "    <canvas id=\"barChart\"></canvas>",
+                  "  </div>",
+                  "  <script>",
+                  "    var labels = {{labels}};",
+                  "    var quantities = {{quantities}};",
+                  "",
+                  "    var ctx = document.getElementById('barChart').getContext('2d');",
+                  "    new Chart(ctx, {",
+                  "      type: 'bar',",
+                  "      data: {",
+                  "        labels: labels,",
+                  "        datasets: [{",
+                  "          label: 'Quantity',",
+                  "          data: quantities,",
+                  "          backgroundColor: 'rgba(54, 162, 235, 0.7)',",
+                  "          borderColor: 'rgba(54, 162, 235, 1)',",
+                  "          borderWidth: 1",
+                  "        }]",
+                  "      },",
+                  "      options: {",
+                  "        responsive: true,",
+                  "        plugins: {",
+                  "          legend: { display: true, position: 'top' }",
+                  "        },",
+                  "        scales: {",
+                  "          x: { title: { display: true, text: 'Product ID' } },",
+                  "          y: { title: { display: true, text: 'Quantity' }, beginAtZero: true }",
+                  "        }",
+                  "      }",
+                  "    });",
+                  "  </script>",
+                  "</body>",
+                  "</html>",
+                  "`;",
+                  "",
+                  "pm.visualizer.set(template, {",
+                  "  labels: JSON.stringify(labels),",
+                  "  quantities: JSON.stringify(quantities)",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{authorization_secret}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "https://fakestoreapi.com/carts/1",
+              "protocol": "https",
+              "host": [
+                "fakestoreapi",
+                "com"
+              ],
+              "path": [
+                "carts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add to Cart",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {\r",
+                  "   pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "pm.test(\"Response has correct userId\", function () {\r",
+                  "   var jsonData = pm.response.json();\r",
+                  "   pm.expect(jsonData.userId).to.eql(1);\r",
+                  "});\r",
+                  "pm.test(\"Cart has products\", function () {\r",
+                  "   var jsonData = pm.response.json();\r",
+                  "   pm.expect(jsonData.products).to.be.an('array');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{authorization_secret}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n   \"userId\": 1,\r\n   \"date\": \"2024-01-15\",\r\n   \"products\": [\r\n       { \"productId\": 1, \"quantity\": 2 },\r\n       { \"productId\": 3, \"quantity\": 1 }\r\n   ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://fakestoreapi.com/carts",
+              "protocol": "https",
+              "host": [
+                "fakestoreapi",
+                "com"
+              ],
+              "path": [
+                "carts"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Get All Users",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "   pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Response is an array\", function () {\r",
+                  "   pm.expect(pm.response.json()).to.be.an('array');\r",
+                  "});\r",
+                  "pm.test(\"Each user has email\", function () {\r",
+                  "   var jsonData = pm.response.json();\r",
+                  "   jsonData.forEach(function(user) {\r",
+                  "       pm.expect(user).to.have.property('email');\r",
+                  "   });\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{authorization_secret}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "https://fakestoreapi.com/users",
+              "protocol": "https",
+              "host": [
+                "fakestoreapi",
+                "com"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Single User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "   pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Response has correct id\", function () {\r",
+                  "   var jsonData = pm.response.json();\r",
+                  "   pm.expect(jsonData.id).to.eql(1);\r",
+                  "});\r",
+                  "pm.test(\"User has address object\", function () {\r",
+                  "   var jsonData = pm.response.json();\r",
+                  "   pm.expect(jsonData).to.have.property('address');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{authorization_secret}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "https://fakestoreapi.com/users/1",
+              "protocol": "https",
+              "host": [
+                "fakestoreapi",
+                "com"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
