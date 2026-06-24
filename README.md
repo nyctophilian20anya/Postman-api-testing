@@ -14,3 +14,13 @@ API test suite for Fake Store API covering Auth, Products, Cart and Users module
 1. Import FakeStore-Collection.json in Postman
 2. Import FakeStore-Env.json as environment
 3. Run via Newman: newman run FakeStore-Collection.json -e FakeStore-Env.json
+
+## AUTHOR
+**TANYA VERMA**
+Senior SDET | Wipro Technologies
+GitHub: https://github.com/nyctophilian20anya
+Linkedin: https://www.Linkedin.com/in/tanya-verma-8514261ba?
+
+##LICENSE
+This project is licensed under the MIT License - see the LICENSE file for details.
+@2026 TANYA VERMA. ALL RIGHTS RESERVED.
